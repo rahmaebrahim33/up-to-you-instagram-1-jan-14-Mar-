@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Up To You — Analytics</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red:      #D42B2B;
+    --red-dark: #A01E1E;
+    --red-glow: rgba(212,43,43,0.18);
+    --white:    #FFFFFF;
+    --off:      #F2F0ED;
+    --gray:     #9A9590;
+    --dark:     #111110;
+    --dark2:    #1A1917;
+    --dark3:    #222120;
+    --dark4:    #2C2A28;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+
+  body {
+    background: var(--dark);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    font-size: 15px;
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── TOP BAR ── */
+  .top-bar {
+    height: 3px;
+    background: linear-gradient(90deg, var(--red-dark), var(--red), #FF5555, var(--red), var(--red-dark));
+    animation: pulse-bar 2.5s ease-in-out infinite;
+  }
+  @keyframes pulse-bar { 0%,100%{opacity:.7} 50%{opacity:1} }
+
+  /* ── HEADER ── */
+  header {
+    padding: 18px 18px 14px;
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    background: var(--dark2);
+  }
+
+  .logo-area { display: flex; align-items: center; gap: 14px; }
+
+  .logo-box {
+    width: 48px; height: 48px;
+    background: var(--red);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .logo-box::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.15), transparent 70%);
+  }
+  /* Pointing finger icon using text */
+  .logo-icon {
+    font-size: 26px;
+    line-height: 1;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4));
+  }
+
+  .brand-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 0.12em;
+    color: var(--white);
+    line-height: 1;
+  }
+  .brand-sub {
+    font-size: 15px;
+    letter-spacing: 0.2em;
+    color: var(--red);
+    text-transform: uppercase;
+    margin-top: 3px;
+  }
+
+  .header-right { text-align: right; }
+  .report-tag {
+    font-size: 15px; letter-spacing: 0.2em;
+    color: var(--red); text-transform: uppercase;
+    background: rgba(212,43,43,0.1);
+    border: 1px solid rgba(212,43,43,0.25);
+    padding: 3px 8px; display: inline-block;
+  }
+  .date-tag {
+    font-size: 14px; color: var(--gray);
+    letter-spacing: 0.04em; margin-top: 5px;
+  }
+
+  /* ── MAIN ── */
+  main { padding: 20px 16px 48px; }
+
+  /* ── SECTION TITLE ── */
+  .sec {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px; letter-spacing: 0.2em;
+    color: var(--gray); text-transform: uppercase;
+    margin: 26px 0 12px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .sec:first-child { margin-top: 0; }
+  .sec::after {
+    content: ''; flex: 1; height: 1px;
+    background: linear-gradient(90deg, rgba(255,255,255,0.08), transparent);
+  }
+  .sec.red { color: var(--red); }
+  .sec.red::after { background: linear-gradient(90deg, rgba(212,43,43,0.3), transparent); }
+
+  /* ── KPI STRIP ── */
+  .kpi-strip {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    
+  }
+  
+
+  .kpi-card {
+    
+    background: var(--dark2);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-top: 2px solid rgba(212,43,43,0.6);
+    padding: 14px 16px 12px;
+    animation: fadeUp .5s ease forwards; opacity: 0;
+    position: relative; overflow: hidden;
+  }
+  .kpi-card::before {
+    content: '';
+    position: absolute; top: 0; right: 0;
+    width: 40px; height: 40px;
+    background: radial-gradient(circle at top right, rgba(212,43,43,0.08), transparent 70%);
+  }
+  .kpi-label {
+    font-size: 14px; letter-spacing: 0.2em;
+    color: var(--gray); text-transform: uppercase; margin-bottom: 6px;
+  }
+  .kpi-value {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px; color: var(--white); line-height: 1;
+    letter-spacing: 0.02em;
+  }
+  .kpi-value.red { color: var(--red); }
+  .kpi-sub { font-size: 15px; color: var(--gray); margin-top: 4px; }
+
+  /* ── TOP POST CARD ── */
+  .top-card {
+    background: var(--dark2);
+    border: 1px solid rgba(212,43,43,0.25);
+    border-left: 3px solid var(--red);
+    padding: 16px;
+    position: relative;
+    animation: fadeUp .5s ease .15s forwards; opacity: 0;
+  }
+  .top-card-badge {
+    font-size: 14px; letter-spacing: 0.25em;
+    color: var(--red); text-transform: uppercase;
+    margin-bottom: 8px; display: flex; align-items: center; gap: 6px;
+  }
+  .top-card-badge::before {
+    content: ''; width: 6px; height: 6px;
+    background: var(--red); border-radius: 50%;
+    box-shadow: 0 0 6px var(--red);
+  }
+  .top-card-caption {
+    font-size: 15px; color: var(--off); line-height: 1.55;
+    opacity: 0.8; margin-bottom: 12px;
+    display: -webkit-box; -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .top-stats-grid {
+    display: grid; grid-template-columns: repeat(3,1fr);
+    gap: 1px; background: rgba(255,255,255,0.05);
+  }
+  .ts { background: var(--dark3); padding: 12px 6px; text-align: center; }
+  .ts-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px; color: var(--red); display: block; line-height: 1;
+    letter-spacing: 0.04em;
+  }
+  .ts-label {
+    font-size: 14px; letter-spacing: 0.15em;
+    color: var(--gray); text-transform: uppercase;
+    margin-top: 4px; display: block;
+  }
+
+  /* ── MESSAGING ── */
+  .msg-box {
+    background: var(--dark2);
+    border: 1px solid rgba(212,43,43,0.2);
+    border-top: 2px solid var(--red);
+    padding: 16px;
+    animation: fadeUp .5s ease forwards; opacity: 0;
+  }
+  .msg-big {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 72px; color: var(--white);
+    line-height: 1; letter-spacing: 0.02em;
+    text-align: center; padding: 8px 0;
+  }
+  .msg-big span { color: var(--red); }
+  .msg-label {
+    font-size: 14px; letter-spacing: 0.2em;
+    color: var(--gray); text-transform: uppercase;
+    text-align: center; margin-top: -4px;
+  }
+
+  /* ── PANEL ── */
+  .panel {
+    background: var(--dark2);
+    border: 1px solid rgba(255,255,255,0.06);
+    padding: 16px;
+    animation: fadeUp .5s ease forwards; opacity: 0;
+    position: relative;
+  }
+  .panel::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(212,43,43,0.3), transparent);
+  }
+
+  /* ── BAR CHART ── */
+  .bar-item { margin-bottom: 12px; }
+  .bar-row {
+    display: flex; justify-content: space-between;
+    font-size: 14px; margin-bottom: 5px;
+  }
+  .bar-name { color: var(--gray); max-width: 72%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bar-num { color: var(--off); font-family: 'Bebas Neue', sans-serif; font-size: 18px; letter-spacing: 0.04em; }
+  .bar-track { height: 3px; background: rgba(255,255,255,0.05); }
+  .bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--red-dark), var(--red), #FF6666);
+    animation: barGrow 1s cubic-bezier(0.16,1,0.3,1) forwards;
+    transform-origin: left; position: relative;
+  }
+  .bar-fill::after {
+    content: ''; position: absolute;
+    right: 0; top: -2px; bottom: -2px;
+    width: 3px; background: #FF6666;
+    box-shadow: 0 0 6px #FF6666;
+  }
+  @keyframes barGrow { from{transform:scaleX(0)} to{transform:scaleX(1)} }
+
+  /* ── CONTENT TYPE ── */
+  .type-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1px; background: rgba(255,255,255,0.05);
+  }
+  .type-cell { background: var(--dark3); padding: 16px 10px; text-align: center; }
+  .type-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 38px; line-height: 1;
+  }
+  .type-label {
+    font-size: 14px; letter-spacing: 0.18em;
+    color: var(--gray); text-transform: uppercase; margin-top: 5px;
+  }
+  .type-avg {
+    font-size: 14px; color: var(--gray); margin-top: 4px;
+  }
+
+  /* ── ENGAGEMENT MIX ── */
+  .eng-row { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+  .eng-chip {
+    background: var(--dark3);
+    border: 1px solid rgba(255,255,255,0.06);
+    padding: 10px 14px;
+    flex: 1; min-width: 80px; text-align: center;
+  }
+  .eng-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px; color: var(--white); line-height: 1;
+  }
+  .eng-label {
+    font-size: 14px; letter-spacing: 0.15em;
+    color: var(--gray); text-transform: uppercase; margin-top: 4px;
+  }
+
+  /* ── POST CARDS ── */
+  .post-card {
+    background: var(--dark2);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-left: 2px solid rgba(212,43,43,0.3);
+    padding: 12px 14px; margin-bottom: 8px;
+  }
+  .post-card.is-top { border-left-color: var(--red); background: var(--dark3); }
+  .pc-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px; }
+  .pc-date { font-size: 15px; letter-spacing: 0.12em; color: var(--gray); text-transform: uppercase; }
+  .pc-badge {
+    font-size: 8px; letter-spacing: 0.12em;
+    padding: 2px 7px; margin-top: 3px; display: inline-block;
+    border: 1px solid rgba(212,43,43,0.3); color: var(--red);
+  }
+  .pc-badge.reel { border-color: rgba(255,255,255,0.15); color: var(--gray); }
+  .pc-views {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px; color: var(--red); line-height: 1; letter-spacing: 0.04em;
+  }
+  .pc-views-label { font-size: 8px; color: var(--gray); text-align: right; margin-top: 1px; }
+  .pc-caption {
+    font-size: 14px; color: var(--off); line-height: 1.5;
+    opacity: 0.65; margin-bottom: 9px;
+    display: -webkit-box; -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .pc-stats { display: flex; gap: 12px; flex-wrap: wrap; }
+  .pc-stat { display: flex; flex-direction: column; align-items: center; }
+  .pc-stat-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 17px; color: var(--white); line-height: 1;
+  }
+  .pc-stat-label {
+    font-size: 8px; letter-spacing: 0.1em;
+    color: var(--gray); text-transform: uppercase; margin-top: 2px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 18px 16px; text-align: center;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  .footer-text { font-size: 15px; letter-spacing: 0.15em; color: var(--gray); text-transform: uppercase; }
+  .red-ornament { color: var(--red); font-size: 14px; letter-spacing: 0.5em; margin: 7px 0; }
+
+  @keyframes fadeUp { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+  .kpi-card:nth-child(1){animation-delay:.04s}
+  .kpi-card:nth-child(2){animation-delay:.08s}
+  .kpi-card:nth-child(3){animation-delay:.12s}
+  .kpi-card:nth-child(4){animation-delay:.16s}
+  .kpi-card:nth-child(5){animation-delay:.20s}
+  .kpi-card:nth-child(6){animation-delay:.24s}
+  .kpi-card:nth-child(7){animation-delay:.28s}
+</style>
+</head>
+<body>
+
+<div class="top-bar"></div>
+
+<header>
+  <div class="logo-area">
+    <div class="logo-box">
+      <span class="logo-icon">👆</span>
+    </div>
+    <div>
+      <div class="brand-name">UP TO YOU</div>
+      <div class="brand-sub">@uptoyouuae · Instagram</div>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="report-tag">Analytics</div>
+    <div class="date-tag">Jan – Mar 2026</div>
+    <div class="date-tag">44 Posts</div>
+  </div>
+</header>
+
+<main>
+
+  <!-- KPIs -->
+  <div class="sec" style="margin-top:0">Overview</div>
+  <div class="kpi-strip">
+    <div class="kpi-card"><div class="kpi-label">Views</div><div class="kpi-value">68,154</div><div class="kpi-sub">Total impressions</div></div>
+    <div class="kpi-card"><div class="kpi-label">Reach</div><div class="kpi-value">62,385</div><div class="kpi-sub">Unique accounts</div></div>
+    <div class="kpi-card"><div class="kpi-label">Likes</div><div class="kpi-value red">437</div><div class="kpi-sub">Total</div></div>
+    <div class="kpi-card"><div class="kpi-label">Follows</div><div class="kpi-value">43</div><div class="kpi-sub">New</div></div>
+    <div class="kpi-card"><div class="kpi-label">Shares</div><div class="kpi-value">51</div><div class="kpi-sub">Amplified</div></div>
+    <div class="kpi-card"><div class="kpi-label">Saves</div><div class="kpi-value">45</div><div class="kpi-sub">Bookmarked</div></div>
+  </div>
+
+  <!-- MESSAGING -->
+  <div class="sec red">Messages Sent</div>
+  <div class="msg-box">
+    <div class="msg-big">3<span>73</span></div>
+    <div class="msg-label">Messages Delivered to Contacts</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,0.05);margin-top:14px;">
+      <div style="background:var(--dark3);padding:12px;text-align:center;">
+    </div>
+  </div>
+
+  <!-- TOP POST -->
+  <div class="sec">Top Post</div>
+  <div class="top-card">
+    <div class="top-card-badge">★ Highest Performing · 09 Mar 2026</div>
+    <div class="top-card-caption">Tired of searching for original brands at outlet prices? We're thrilled to announce the ultimate shopping destination — Original Outlet products at prices you won't believe! Grand Opening Dubai Sheikh Zayed Road.</div>
+    <div class="top-stats-grid">
+      <div class="ts"><span class="ts-val">17,120</span><span class="ts-label">Views</span></div>
+      <div class="ts"><span class="ts-val">13,916</span><span class="ts-label">Reach</span></div>
+      <div class="ts"><span class="ts-val">35</span><span class="ts-label">Likes</span></div>
+      <div class="ts"><span class="ts-val">4</span><span class="ts-label">Follows</span></div>
+      <div class="ts"><span class="ts-val">2</span><span class="ts-label">Shares</span></div>
+      <div class="ts"><span class="ts-val">2</span><span class="ts-label">Saves</span></div>
+    </div>
+  </div>
+
+  <!-- CONTENT TYPE -->
+  <div class="sec">Content Type</div>
+  <div class="panel">
+    <div class="type-grid">
+      <div class="type-cell">
+        <div class="type-val" style="color:var(--red)">22</div>
+        <div class="type-label">Reels</div>
+        <div class="type-avg">avg 2,670 views</div>
+      </div>
+      <div class="type-cell">
+        <div class="type-val" style="color:var(--white)">22</div>
+        <div class="type-label">Images</div>
+        <div class="type-avg">avg 427 views</div>
+      </div>
+    </div>
+    <div style="display:flex;height:5px;margin-top:12px;gap:2px;">
+      <div style="flex:1;background:var(--red);border-radius:2px 0 0 2px;"></div>
+      <div style="flex:1;background:rgba(255,255,255,0.2);border-radius:0 2px 2px 0;"></div>
+    </div>
+    <div style="font-size:14px;color:var(--gray);text-align:center;margin-top:8px;letter-spacing:0.08em;">
+      Reels generate <span style="color:var(--red);font-family:'Bebas Neue',sans-serif;font-size:15px;">6.3×</span> more views than images
+    </div>
+  </div>
+
+  <!-- ENGAGEMENT MIX -->
+  <div class="sec">Engagement</div>
+  <div class="panel">
+    <div class="eng-row">
+      <div class="eng-chip"><div class="eng-val">437</div><div class="eng-label">Likes</div></div>
+      <div class="eng-chip"><div class="eng-val">51</div><div class="eng-label">Shares</div></div>
+      <div class="eng-chip"><div class="eng-val">45</div><div class="eng-label">Saves</div></div>
+      <div class="eng-chip"><div class="eng-val">28</div><div class="eng-label">Comments</div></div>
+    </div>
+    <div style="display:flex;height:4px;gap:2px;margin-top:4px;">
+      <div style="flex:437;background:var(--red);"></div>
+      <div style="flex:51;background:rgba(212,43,43,0.5);"></div>
+      <div style="flex:45;background:rgba(212,43,43,0.35);"></div>
+      <div style="flex:28;background:rgba(212,43,43,0.2);"></div>
+    </div>
+    <div style="text-align:center;margin-top:10px;font-size:14px;color:var(--gray);">
+      Eng. Rate &nbsp;<span style="font-family:'Bebas Neue',sans-serif;font-size:19px;color:var(--red);">0.70%</span>&nbsp; · Avg industry 0.5–1%
+    </div>
+  </div>
+
+  <!-- TOP BY VIEWS BAR CHART -->
+  <div class="sec">Top Posts by Views</div>
+  <div class="panel"><div id="bar-chart"></div></div>
+
+  <!-- ALL POSTS -->
+  <div class="sec">All Posts</div>
+  <div id="posts-list"></div>
+
+</main>
+
+<footer>
+  <div class="red-ornament">▲ ▲ ▲</div>
+  <div class="footer-text">Up To You · @uptoyouuae</div>
+  <div class="footer-text" style="margin-top:4px;">Instagram Analytics · Jan–Mar 2026</div>
+</footer>
+
+<script>
+const posts = [
+  { date:'09 Mar', type:'reel',  caption:`تعبت من البحث عن الماركات الأصلية بأسعار الأوتليت؟ الآن حان وقت الإعلان عن أكبر وجهة تسوق!
+استعدوا لمنتجات "Original Outlet" بأسعار لن تصدقوها!
+📍 دبي، شارع الشيخ زايد، بجوار مترو الخليج التجاري (مخرج 2)`, views:17120, reach:13916, likes:35, shares:2, follows:4, saves:2, comments:0 },
+  { date:'01 Jan', type:'reel',  caption:`As we step into 2026, we want to say thank you for being part of the Up To You journey 🤍
+Your trust and support mean everything to us.
+Here's to a new year filled with style, confidence, and choices that truly reflect you ✨`, views:13259, reach:8488, likes:43, shares:12, follows:12, saves:20, comments:2 },
+  { date:'26 Jan', type:'reel',  caption:`Don't miss the BIGGEST deals at "Up To You"!
+Monday Special Offer "All Amazon Returns for ONLY AED 99"
+Home appliances، Electronics، Daily essentials.
+Everything you need at unbeatable clearance prices!`, views:11517, reach:7791, likes:47, shares:4, follows:6, saves:2, comments:3 },
+  { date:'07 Jan', type:'reel',  caption:`Don't miss this chance 🔥
+Any SHEIN item for just 10 AED
+Every Monday & Friday
+See you at Up To You`, views:4870, reach:3913, likes:26, shares:12, follows:11, saves:7, comments:3 },
+  { date:'12 Jan', type:'image', caption:`🔥 عرض ما يتفوتش!
+كل اللي نفسك فيه من ملابس وأحذية SHEIN
+بس بـ 9.99 درهم فقط 🤯
+📅 الإثنين والجمعة فقط
+⏰ عرض محدود – الكمية محدودة`, views:3061, reach:4837, likes:12, shares:0, follows:1, saves:0, comments:1 },
+  { date:'02 Jan', type:'reel',  caption:`Carry style wherever you go.
+The new bags collection blends functionality with modern design — perfect for daily wear and bold looks.
+Details matter.`, views:1926, reach:1364, likes:13, shares:0, follows:0, saves:0, comments:0 },
+  { date:'15 Feb', type:'reel',  caption:`"40% OFF" Real Madrid Gifts!
+Premium collection of luxury wallets, watch organizers, and storage cases.
+Premium quality materials · Perfect organization · Luxury gift at a smart price
+📍 Available in-store 🚚 Fast delivery across the UAE`, views:1996, reach:3178, likes:9, shares:1, follows:0, saves:2, comments:2 },
+  { date:'13 Jan', type:'image', caption:`🔥 عرض ما يتفوتش!
+كل اللي نفسك فيه من ملابس وأحذية SHEIN
+بس بـ 9.99 درهم فقط 🤯
+📅 الإثنين والجمعة فقط`, views:1297, reach:3601, likes:7, shares:0, follows:3, saves:1, comments:0 },
+  { date:'18 Feb', type:'reel',  caption:`Ramadan Sale Up to 60%! 🌙
+Celebrate Ramadan with the latest trendy products, unique accessories, and must-have items at unbeatable prices! 💛
+📌 Enjoy our exclusive Ramadan offers before they run out!`, views:947, reach:1684, likes:11, shares:0, follows:3, saves:1, comments:2 },
+  { date:'20 Feb', type:'reel',  caption:`خصم يصل إلى 50% لفترة محدودة!
+عروض الشهر الكريم مستمرة حتى الآن…. كل يوم بعروض جديدة ومميزة لكم من "up to you".
+الآن توصيل سريع لكل "الإمارات" 🚚`, views:740, reach:4569, likes:10, shares:0, follows:0, saves:2, comments:0 },
+  { date:'27 Jan', type:'reel',  caption:`Be ready… because what's coming is different!
+With "Up To You", we bring you original brands at unbeatable prices!
+برأيكم؟ شو المنطقة اللي اخترناها لفرعنا الثاني؟
+اكتبوا توقعاتكم 👇`, views:599, reach:341, likes:15, shares:4, follows:0, saves:0, comments:1 },
+  { date:'14 Feb', type:'reel',  caption:`الجودة التي تنشدونها.. بالأسعار التي تستحقونها!
+في "UP TO YOU"، نؤمن بأن الفخامة لا تكتمل إلا عندما تلتقي بالجودة والذكاء في الاختيار.
+🚚 متوفر الآن خدمة التوصيل داخل الامارات!`, views:551, reach:296, likes:11, shares:2, follows:1, saves:0, comments:1 },
+  { date:'21 Jan', type:'reel',  caption:`Catch your deals from Up To You on Amazon returns!
+All offers are shown in the video.
+Visit us now and discover more amazing deals!`, views:546, reach:356, likes:10, shares:2, follows:0, saves:1, comments:0 },
+  { date:'12 Jan', type:'reel',  caption:`ستايل شتوي دافي ✨ وسعر مش معقول
+بس بـ 9.99 AED!
+✔️ مريح ✔️ ترندي ✔️ كمية محدودة
+⏳ العرض لفترة قصيرة`, views:516, reach:392, likes:5, shares:0, follows:0, saves:0, comments:0 },
+  { date:'22 Feb', type:'reel',  caption:`عرض رمضان الأقوى! 🌙
+خصومات تصل إلى 60% على مرتجعات أمازون!
+مع "Up To You" استمتع بخصومات حقيقية، جودة ممتازة وأسعار لا تفوتك.
+🚚 توصيل سريع إلى جميع الإمارات`, views:477, reach:1220, likes:10, shares:6, follows:0, saves:1, comments:2 },
+  { date:'09 Feb', type:'reel',  caption:`Looking for quality fashion "outlets" in the UAE at smart prices?
+At "Up To You", we offer a curated selection of modern outfit sets designed for everyday wear.
+Follow our page to discover the latest offers 😍`, views:444, reach:316, likes:5, shares:0, follows:0, saves:1, comments:0 },
+  { date:'06 Jan', type:'reel',  caption:`ONLY 9.99 AED 🔥
+Minimal style. Maximum value.
+🖤 Polo shirts you'll wear on repeat.
+⏳ Limited stock – don't miss out!`, views:441, reach:309, likes:7, shares:2, follows:0, saves:0, comments:1 },
+  { date:'25 Feb', type:'reel',  caption:`رمضان مكمل عشان كدا عروضنا مكملة معاه!
+خصم يصل إلى 60% لفترة محدودة فقط!
+⚠️ الاسعار بتتغير بعد رمضان
+يا تلحق العرض… يا تستنى السعر الجديد!`, views:428, reach:1218, likes:12, shares:1, follows:0, saves:1, comments:0 },
+  { date:'04 Jan', type:'reel',  caption:`Step up your style without breaking the bank! 👟🔥
+Men's sport shoes starting from ONLY 99 AED 💥
+Comfort, durability, and modern design — all in one pair.
+⏳ Limited stock… don't miss out!`, views:389, reach:288, likes:4, shares:0, follows:0, saves:0, comments:0 },
+  { date:'02 Mar', type:'reel',  caption:`جاهزين تشوفوا أحلى لوك لأولادكم بأسعار مش هتتكرر؟
+فى Up To You:
+✔ ملابس أطفال بجودة عالية ✔ خامات مريحة
+✔ موديلات عصرية للبنات والأولاد
+✔ أسعار وعروض تبدا من 10 درهم فقط!`, views:388, reach:281, likes:8, shares:0, follows:0, saves:0, comments:0 },
+  { date:'28 Feb', type:'reel',  caption:`Ready to upgrade your sports style at unbeatable prices!
+Discover the latest sportswear collection for women, men, and kids.
+✔ Wide range of sizes ✔ Limited-time special offers
+📩 DM us now or contact us on WhatsApp 42868288`, views:377, reach:251, likes:8, shares:0, follows:0, saves:0, comments:0 },
+  { date:'08 Jan', type:'image', caption:`Stop scrolling! 🚨 Yes, you read that right... ONLY 9.99 AED! 😱
+Your favorite SHEIN styles just hit a whole new price point at UP TO YOU!
+📍 Visit us this Friday through Monday to grab your favorites before they disappear.`, views:378, reach:210, likes:7, shares:0, follows:0, saves:1, comments:2 },
+  { date:'11 Jan', type:'image', caption:`SALE – أسعار تبدأ من 25 درهم فقط
+أحذية عصرية لكل أفراد العائلة 👟
+✔️ أحذية رجالي – نسائي – أطفال
+✔️ أسعار مميزة: 25 AED – 50 AED
+📦 توصيل سريع داخل جميع إمارات الدولة`, views:373, reach:200, likes:3, shares:0, follows:0, saves:0, comments:0 },
+  { date:'07 Mar', type:'reel',  caption:`مع "Up To You"… أسعار ما تتفوتش!
+استمتعوا بخصومات حصرية على الشوزات والهيلز بتصاميم عصرية
+الأسعار تبدأ من 10 درهم فقط!
+📩 تابعونا للمزيد أو تواصلوا على واتساب: 042868288`, views:352, reach:242, likes:5, shares:1, follows:0, saves:1, comments:0 },
+  { date:'27 Jan', type:'image', caption:`Where Ultimate Comfort Meets....Timeless Elegance!
+At "Up To You", we believe your look is the true reflection of your confidence.
+📥 Contact us via DM for inquiries`, views:351, reach:153, likes:7, shares:0, follows:0, saves:1, comments:1 },
+  { date:'24 Jan', type:'image', caption:`"Up To You" يقدم لكم الجودة اللي تستاهلونها وبسعر بيصدمكم!
+كل اللي يحتاجه بيتكم وتدورون عليه، جمعناه لكم في مكان واحد!
+من أحدث الإلكترونيات إلى أرقى الأزياء والأجهزة المنزلية`, views:316, reach:191, likes:6, shares:0, follows:1, saves:0, comments:0 },
+  { date:'21 Jan', type:'image', caption:`"Up To You" brings you the strongest offers!
+Looking for a new style at an unbelievable price?
+SHEIN pieces starting from only AED 9.99
+Every Monday & Friday 📩 Message us now`, views:279, reach:143, likes:6, shares:0, follows:0, saves:0, comments:0 },
+  { date:'20 Jan', type:'image', caption:`Something BIG is coming.. But not yet! 🤫
+UAE Fashionistas, get ready for a whole new experience.
+"Up To You" is preparing a surprise very soon. 🇦🇪
+What do you think is behind the curtain? 🤔`, views:299, reach:140, likes:5, shares:0, follows:0, saves:1, comments:1 },
+  { date:'19 Jan', type:'image', caption:`THE UPGRADE YOU'VE BEEN WAITING FOR ⚡🏠
+Smart Kitchen Hub: 300 AED · Modern Microwave: 250 AED · Epson Printer: 250 AED
+✅ 100% Brand New ✅ High-Quality Performance ✅ Incredible Outlet Savings`, views:305, reach:168, likes:3, shares:0, follows:0, saves:0, comments:0 },
+  { date:'19 Jan', type:'image', caption:`أناقة طفلك بتبدأ من خطوته.. والماركات العالمية صارت بمتناول يدك! 👟✨
+أرقى الموديلات من Adidas, Skechers, Geox
+السعر: 50 درهم فقط لأي حذاء! 😱
+الجودة: أصلية 100%`, views:300, reach:175, likes:5, shares:0, follows:0, saves:0, comments:0 },
+  { date:'17 Feb', type:'reel',  caption:`خصم 40٪ على مجموعة مميزة من ألعاب الأطفال! 🧸
+دللوا أطفالكم بأحدث الألعاب التعليمية والترفيهية بأسعار لا تقاوم!
+📌 العرض لفترة محدودة – احجز لعبتك الآن قبل نفاد الكمية!
+🚚 متوفر الآن خدمة التوصيل داخل الامارات!`, views:670, reach:772, likes:9, shares:1, follows:1, saves:1, comments:1 },
+  { date:'15 Jan', type:'image', caption:`Ready for the surprise? 👀🔥
+Something different is coming. Clean. Smart. Not for everyone.
+Stay tuned — UP TO YOU is dropping soon ✨
+📌 Save this post & be the first to see it.`, views:261, reach:136, likes:8, shares:0, follows:0, saves:0, comments:1 },
+  { date:'11 Jan', type:'image', caption:`🔥 SALE من UP TO YOU! – Original Outlet 🔥
+الأناقة بقت أسهل وأقرب ليكي ✨
+كل قطعة بـ 25 درهم فقط!
+✔️ ستايل عصري ✔️ خامات ممتازة ✔️ سعر لا يتكرر`, views:264, reach:148, likes:4, shares:0, follows:0, saves:0, comments:0 },
+  { date:'11 Mar', type:'reel',  caption:`في دولة اعتادت أن تحول الطموح إلى إنجاز، تقف الإمارات رمزاً للتقدم والفرص.
+نفخر في "Up To You" بالتعبير عن دعمنا واعتزازنا بدولة الإمارات.
+تابعونا لمعرفة أحدث العروض 🇦🇪`, views:206, reach:115, likes:11, shares:0, follows:0, saves:1, comments:2 },
+  { date:'01 Feb', type:'image', caption:`Comfort in Every Step!
+At "Up To You" we've brought you the perfect blend of elegance and comfort.
+A modern design that fits your daily lifestyle.
+For more DM us or visit our branch now!`, views:206, reach:103, likes:6, shares:1, follows:0, saves:0, comments:0 },
+  { date:'29 Jan', type:'reel',  caption:`Be ready… because what's coming is different!
+With "Up To You" we bring you original brands at unbeatable prices!
+Which area did we choose for our second branch?
+Drop your comments 👇`, views:599, reach:341, likes:15, shares:4, follows:0, saves:0, comments:1 },
+  { date:'17 Feb', type:'image', caption:`رمضان كريم… بخصومات تصل ل 60%!
+نحتفل معكم بالشهر المبارك مع عروض حصرية من "UP TO YOU"
+على أحدث الماركات وبأفضل الأسعار.
+كل عام وانتم بخير 🌙`, views:238, reach:127, likes:5, shares:0, follows:0, saves:0, comments:0 },
+  { date:'02 Feb', type:'image', caption:`إطلالة استثنائية لك!
+في UP TO YOU حرصنا على أن نجمع لك بين التصميم الراقي والسعر الذي لا ينافس.
+هذا الطقم يجمع بين العصرية والراحة، ليكون الخيار المثالي لطلعاتكم.
+تواصلوا معنا عبر DM.`, views:199, reach:100, likes:6, shares:0, follows:0, saves:1, comments:0 },
+  { date:'13 Feb', type:'image', caption:`Delivery Across the UAE!
+"Up To You" Outlet now brings your favorite brands faster than ever straight to your doorstep.
+Shop top international brands and enjoy exclusive outlet discounts with fast and reliable delivery.`, views:172, reach:85, likes:7, shares:0, follows:0, saves:1, comments:1 },
+  { date:'11 Feb', type:'image', caption:`Is Your Look Ready?
+Between work, errands, events, and last-minute outings!
+"Up To You" brings you a fast & practical hair straightener designed for your busy lifestyle in the UAE.
+✔️ Smart heat control ✔️ Ideal for daily styling & travel`, views:247, reach:130, likes:4, shares:0, follows:0, saves:0, comments:0 },
+  { date:'05 Feb', type:'image', caption:`The Quality You Deserve Has Finally Arrived!
+At "Up To You", we believe fashion isn't just a passing trend, it's a powerful expression of confidence!
+As an "Original Outlet", we guarantee authentic, high-quality materials at prices that make excellence accessible to everyone.`, views:169, reach:92, likes:7, shares:0, follows:0, saves:0, comments:0 },
+  { date:'08 Feb', type:'image', caption:`أسلوبك هو مرآة لشخصيتك المميزة!
+في "UP TO YOU"، وفرنا لك قطعاً تتحدث عنك
+حيث يلتقي الرقي العصري مع الراحة التي تحتاجينها في يومك الحافل
+تواصلوا معنا الآن عبر (DM) 📩`, views:145, reach:84, likes:5, shares:0, follows:0, saves:0, comments:0 },
+  { date:'22 Jan', type:'image', caption:`الزين ما يحتاج ميزانية...
+في "Up To You"، دايماً ندور لكم على الأفضل.
+وفرنا لكم مجموعة مختارة من الأجهزة المنزلية والإلكترونية اللي تخدمكم صح، وبقيمة ما تخطر على البال.
+تواصلوا معانا الآن! 📩`, views:249, reach:132, likes:5, shares:0, follows:0, saves:0, comments:0 },
+  { date:'28 Jan', type:'image', caption:`"Up To You" guarantees excellence and high performance in every single piece.
+Get ready for a completely different shopping experience.
+"Don't miss out" — exclusive items & limited quantities available!
+📩 DM us or drop a comment below`, views:265, reach:120, likes:5, shares:0, follows:0, saves:0, comments:0 },
+  { date:'14 Mar', type:'image', caption:`وفر فلوسك ومجهودك مع الطباعة الذكية! 🖨️
+لو بتدور على طابعة تنجز معاك في المكتب أو البيت
+"Up To You" وفرنا لك طابعة "Epson EcoTank ET-4850"
+📞 التواصل عبر واتساب: 42868288`, views:21, reach:10, likes:0, shares:0, follows:0, saves:0, comments:0 },
+];
+
+const topIds = [17120, 13259, 11517];
+const list = document.getElementById('posts-list');
+
+posts.forEach((p, i) => {
+  const isTop = topIds.includes(p.views);
+  const div = document.createElement('div');
+  div.className = 'post-card' + (isTop ? ' is-top' : '');
+  div.style.cssText = `animation:fadeUp 0.4s ease ${(0.4+i*0.025).toFixed(2)}s forwards;opacity:0`;
+
+  const badgeClass = p.type === 'reel' ? 'reel' : '';
+  const badgeText  = p.type === 'reel' ? 'REEL' : 'IMAGE';
+
+  const stats = [
+    {val: p.views.toLocaleString(), label:'Views'},
+    {val: p.reach.toLocaleString(), label:'Reach'},
+    {val: p.likes, label:'Likes'},
+  ];
+  if (p.follows)   stats.push({val:p.follows,  label:'Follows'});
+  if (p.saves)     stats.push({val:p.saves,    label:'Saves'});
+  if (p.comments)  stats.push({val:p.comments, label:'Comments'});
+  if (p.shares)    stats.push({val:p.shares,   label:'Shares'});
+
+  const isAr = /[؀-ۿ]/.test(p.caption);
+  const dirAttr = isAr ? 'rtl' : 'ltr';
+  const styleAttr = isAr ? 'text-align:right' : '';
+  div.innerHTML = `
+    <div class="pc-header">
+      <div>
+        <div class="pc-date">${p.date}</div>
+        <span class="pc-badge ${badgeClass}">${badgeText}</span>
+        ${isTop ? '<div style="font-size:15px;color:var(--red);letter-spacing:0.12em;margin-top:3px;">★ TOP</div>' : ''}
+      </div>
+      <div>
+        <div class="pc-views">${p.views.toLocaleString()}</div>
+        <div class="pc-views-label">views</div>
+      </div>
+    </div>
+    <div class="pc-caption" dir="${dirAttr}" style="${styleAttr}">${p.caption}</div>
+    <div class="pc-stats">
+      ${stats.map(s=>`<div class="pc-stat"><div class="pc-stat-val">${s.val}</div><div class="pc-stat-label">${s.label}</div></div>`).join('')}
+    </div>`;
+  list.appendChild(div);
+});
+
+// Bar chart
+const barData = [...posts].sort((a,b)=>b.views-a.views).slice(0,8);
+const maxV = barData[0].views;
+const bc = document.getElementById('bar-chart');
+barData.forEach((p, i) => {
+  const pct = (p.views / maxV * 100).toFixed(1);
+  const d = document.createElement('div');
+  d.className = 'bar-item';
+  d.innerHTML = `
+    <div class="bar-row">
+      <span class="bar-name">${p.date} — ${p.caption.substring(0,28)}…</span>
+      <span class="bar-num">${p.views.toLocaleString()}</span>
+    </div>
+    <div class="bar-track">
+      <div class="bar-fill" style="width:${pct}%;animation-delay:${i*0.07}s;"></div>
+    </div>`;
+  bc.appendChild(d);
+});
+</script>
+</body>
+</html>
